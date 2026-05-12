@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>پروژه نهایی</title>
+  <style>
+    body { margin:0; background:#000; text-align:center; }
+    .container {
+      position: relative;
+      width: 1280px;
+      margin: 50px auto;
+      cursor: pointer;
+    }
+    img {
+      width: 100%;
+      display: block;
+    }
+    #gif2 {
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="container">
+    <img id="gif1" src="loop2.gif" alt="گیف اول">
+    <img id="gif2" src="spot4.gif" alt="گیف دوم">
+  </div>
+
+  <script>
+    const container = document.getElementById('container');
+    const gif2 = document.getElementById('gif2');
+    
+    let timeoutId = null;
+    let isGif2Playing = false;           // ← این متغیر جدید کنترل کلیک را انجام می‌دهد
+    const durationOfGif2 = 9000;         // ← مدت پخش گیف دوم (میلی‌ثانیه)
+
+    function forceRestartGif2() {
+      const currentSrc = gif2.src.split('?')[0];
+      gif2.src = currentSrc + '?t=' + Date.now();
+    }
+
+    container.addEventListener('click', () => {
+      // اگر گیف دوم در حال پخش است، کلیک را نادیده بگیر
+      if (isGif2Playing) return;
+
+      // شروع پخش گیف دوم
+      isGif2Playing = true;
+      forceRestartGif2();
+
+      gif2.style.opacity = 1;
+      gif2.style.pointerEvents = 'auto';
+
+      // بعد از پایان پخش، گیف دوم را مخفی کن
+      timeoutId = setTimeout(() => {
+        gif2.style.opacity = 0;
+        gif2.style.pointerEvents = 'none';
+        isGif2Playing = false;          // دوباره کلیک مجاز می‌شود
+      }, durationOfGif2);
+    });
+  </script>
+
+</body>
+</html>
